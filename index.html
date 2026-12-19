@@ -75,6 +75,12 @@
   .video-wrap{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d0f16;box-shadow:0 30px 70px rgba(0,0,0,.45)}
   .video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0f16}
   .video-note{margin:14px 0 0;color:#7f8698;font-size:13px}
+  .app{background:linear-gradient(135deg,rgba(232,176,75,.14),rgba(124,92,255,.10));border:1px solid var(--line);border-radius:22px;padding:28px;display:grid;gap:14px;justify-items:start}
+  .app .line{margin:0;font-size:clamp(15px,2.2vw,17px);color:#e8eaf1}
+  .app .line b{color:var(--gold);font-weight:800}
+  .app .frline2{margin:0;font-family:"Inter",sans-serif;direction:ltr;text-align:left;color:var(--muted);font-size:14px}
+  .app .btn svg{flex:none}
+  .app .note{margin:0;color:#7f8698;font-size:12.5px;font-family:"Inter",sans-serif;direction:ltr}
   @media (max-width:700px){ .req .row,.req .row3{grid-template-columns:1fr} }
   @media (max-width:520px){ .hero{padding:34px 0 20px} section{padding:34px 0} .contact{padding:24px} }
 </style>
@@ -135,6 +141,20 @@
     </div>
   </section>
 
+
+  <section id="app">
+    <h2>حمّل تطبيق ديجيتوب</h2>
+    <p class="sub">Get the Digitop app</p>
+    <div class="app">
+      <p class="line">الخدمات، وطلب الخدمة، وكلشي من التليفون — <b>220 كيلوبايت</b>، كيخدم بلا إنترنت</p>
+      <p class="frline2">Services, service requests, everything from your phone — 220 KB, works offline.</p>
+      <a class="btn btn-primary" href="/digitop-1.0.0.apk" download="digitop-1.0.0.apk">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#11131a" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+        حمّل التطبيق · Download the app
+      </a>
+      <p class="note">Android APK · 220 KB · no internet needed</p>
+    </div>
+  </section>
 
   <section id="request">
     <h2>طلب خدمة</h2>
