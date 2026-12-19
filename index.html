@@ -72,6 +72,9 @@
   .req .check input{width:18px;height:18px;accent-color:var(--gold)}
   .req button{justify-content:center;border:0;cursor:pointer}
   .hint{margin:0;font-size:12.5px;color:#7f8698}
+  .video-wrap{position:relative;border:1px solid var(--line);border-radius:20px;overflow:hidden;background:#0d0f16;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+  .video-wrap video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#0d0f16}
+  .video-note{margin:14px 0 0;color:#7f8698;font-size:13px}
   @media (max-width:700px){ .req .row,.req .row3{grid-template-columns:1fr} }
   @media (max-width:520px){ .hero{padding:34px 0 20px} section{padding:34px 0} .contact{padding:24px} }
 </style>
@@ -108,6 +111,18 @@
       <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8b04b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></div><h3>كهرباء المنزل</h3><p>تركيب وإصلاح الكهرباء، لوحات، إنارة، وتمديدات جديدة.</p><div class="frline">Electricity — installation and repair</div></div>
       <div class="card"><div class="ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8b04b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8l14-4 2 6-14 4z"/><path d="M6 15v3M10 14v4"/><path d="M19 10l2 1-1 3-2-1"/></svg></div><h3>كاميرات المراقبة</h3><p>تركيب الكاميرات، الضبط، والربط بالتيليفون باش تشوف من أي بلاصة.</p><div class="frline">CCTV — installation and mobile access</div></div>
     </div>
+  </section>
+
+  <section id="video">
+    <h2>شوف الخدمات</h2>
+    <p class="sub">Our services · 36s</p>
+    <div class="video-wrap">
+      <video controls playsinline preload="metadata" poster="digitop-services-poster.jpg" width="1920" height="1080">
+        <source src="digitop-services.mp4" type="video/mp4">
+        المتصفح ديالك ما كيدعمش تشغيل الفيديو. تقدر تحملو من <a href="digitop-services.mp4">هنا</a>.
+      </video>
+    </div>
+    <p class="video-note">الفيديو بالدارجة · 36 ثانية · صوت وصورة</p>
   </section>
 
   <section>
