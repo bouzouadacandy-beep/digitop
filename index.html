@@ -34,7 +34,7 @@
   .qlink{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);padding:7px 13px;border-radius:999px;transition:.18s}
   .qlink:hover{border-color:rgba(232,176,75,.55);color:var(--gold)}
   .qlink svg{color:var(--gold);flex:0 0 auto}
-  @media(max-width:430px){.qlink span{display:none}.qlink{padding:8px 10px}}
+  @media(max-width:430px){.qlink{padding:7px 10px;font-size:12.5px;gap:5px}.qlink svg{width:15px;height:15px}.lang{padding:7px 10px;font-size:12px}}
   .hero{padding:56px 0 30px}
   .eyebrow{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:2px}
   h1{font-size:clamp(32px,6vw,60px);line-height:1.15;margin:14px 0 8px;font-weight:800}
@@ -86,8 +86,23 @@
   .app .frline2{margin:0;font-family:"Inter",sans-serif;direction:ltr;text-align:left;color:var(--muted);font-size:14px}
   .app .btn svg{flex:none}
   .app .note{margin:0;color:#7f8698;font-size:12.5px;font-family:"Inter",sans-serif;direction:ltr}
+  .qplay{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:13px 16px}
+  .qplay.playing{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));z-index:45;border-color:rgba(232,176,75,.55);background:#12141d;box-shadow:0 18px 44px rgba(0,0,0,.6)}
+  .qico{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:rgba(232,176,75,.12);color:var(--gold);flex:0 0 auto}
+  .qtext{flex:1 1 auto;min-width:0}
+  .qtitle{font-weight:800;font-size:15px;line-height:1.4}
+  .qsub{color:var(--muted);font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .qbtn{display:inline-flex;align-items:center;gap:8px;border:1px solid transparent;cursor:pointer;background:linear-gradient(135deg,var(--gold),#f0c878);color:#11131a;font-family:inherit;font-weight:800;font-size:14px;padding:11px 18px;border-radius:12px;flex:0 0 auto}
+  .qbtn[aria-pressed="true"]{background:rgba(232,176,75,.12);color:var(--gold);border-color:rgba(232,176,75,.5)}
+  body.qplaying{padding-bottom:100px}
   @media (max-width:700px){ .req .row,.req .row3{grid-template-columns:1fr} }
-  @media (max-width:520px){ .hero{padding:34px 0 20px} section{padding:34px 0} .contact{padding:24px} .app{padding:22px} .app .btn .btn-en{display:none} }
+  @media (max-width:520px){ .hero{padding:34px 0 20px} section{padding:34px 0} .contact{padding:24px} .app{padding:22px} .app .btn .btn-en{display:none}
+    .qplay{flex-wrap:wrap}
+    .qbtn{flex:1 0 100%;justify-content:center;margin-top:2px}
+    .qplay.playing{flex-wrap:nowrap}
+    .qplay.playing .qbtn{flex:0 0 auto;margin-top:0}
+    .qplay.playing{padding:11px 14px}
+  }
 </style>
 </head>
 <body>
@@ -115,6 +130,23 @@
     </div>
     <div class="area"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#e8b04b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg> كنخدمو غير فالرباط، تمارة، وسلا · Rabat, Temara, Salé only</div>
   </div>
+
+  <section id="quran" style="padding-top:0;padding-bottom:0">
+    <div id="qslot" style="display:none"></div>
+    <audio id="qaudio" preload="none"></audio>
+    <div class="qplay" id="qplay">
+      <div class="qico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.4 5 4.4v14.2c2.5 0 5 .6 7 2.1 2-1.5 4.5-2.1 7-2.1V4.4c-2.5 0-5 .6-7 2.1z"/><path d="M12 6.5v14.2"/></svg></div>
+      <div class="qtext">
+        <div class="qtitle">القرآن الكريم</div>
+        <div class="qsub" id="qsub">تلاوة مشاري العفاسي</div>
+      </div>
+      <button class="qbtn" id="qbtn" type="button" aria-pressed="false" aria-label="تشغيل تلاوة القرآن">
+        <svg class="qic-play" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="qic-stop" width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" style="display:none"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+        <span id="qlabel">شغّل التلاوة</span>
+      </button>
+    </div>
+  </section>
 
   <section id="services">
     <h2>الخدمات</h2>
@@ -253,6 +285,56 @@ function sendReq(e){
       b.set('join',document.getElementById('rjoin').checked?'1':'0');
       fetch(W,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString(),keepalive:true});
     }catch(e){}
+  });
+})();
+</script>
+<script>
+/* Digitop: Quran recitation, play button only. Nothing loads until the visitor taps. */
+(function(){
+  var card=document.getElementById('qplay'), btn=document.getElementById('qbtn'),
+      label=document.getElementById('qlabel'), sub=document.getElementById('qsub'),
+      slot=document.getElementById('qslot');
+  if(!card||!btn||!sub||!slot) return;
+  var icPlay=btn.querySelector('.qic-play'), icStop=btn.querySelector('.qic-stop');
+  var CDN='https://cdn.islamic.network/quran/audio-surah/128/ar.alafasy/';
+  var LIST=[{n:1,name:'الفاتحة'},{n:55,name:'الرحمن'},{n:67,name:'الملك'},{n:36,name:'يس'}];
+  var a=document.getElementById('qaudio');
+  if(!a) return;
+  var SUB0=sub.textContent, i=0;
+
+  function mark(on){
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    icPlay.style.display = on?'none':'';
+    icStop.style.display = on?'':'none';
+    label.textContent = on?'وقّف التلاوة':'شغّل التلاوة';
+    document.body.classList.toggle('qplaying', on);
+    if(on){ slot.style.height=card.offsetHeight+'px'; slot.style.display='block'; }
+    else { slot.style.display='none'; }
+    card.classList.toggle('playing', on);
+  }
+  function load(k){
+    i=k%LIST.length;
+    a.src=CDN+LIST[i].n+'.mp3';
+    sub.textContent='سورة '+LIST[i].name;
+  }
+  function stop(){
+    a.pause();
+    try{ a.removeAttribute('src'); a.load(); }catch(e){}
+    sub.textContent=SUB0;
+    mark(false);
+  }
+  a.addEventListener('ended', function(){
+    if(btn.getAttribute('aria-pressed')==='true'){ load(i+1); var p=a.play(); if(p&&p.catch) p.catch(function(){}); }
+  });
+  a.addEventListener('error', function(){
+    if(btn.getAttribute('aria-pressed')==='true') stop();
+  });
+  btn.addEventListener('click', function(){
+    if(btn.getAttribute('aria-pressed')==='true'){ stop(); return; }
+    if(!a.getAttribute('src')||a.error) load(0);
+    mark(true);
+    var p=a.play();
+    if(p&&p.catch) p.catch(function(){ stop(); });
   });
 })();
 </script>
