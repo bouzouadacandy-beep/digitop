@@ -220,5 +220,26 @@ function sendReq(e){
   return false;
 }
 </script>
+
+<script>
+/* Digitop: send every request to n8n so it reaches Telegram instantly */
+(function(){
+  var W='https://abdo-bouzouada.app.n8n.cloud/webhook/digitop-lead';
+  var f=document.getElementById('reqform');
+  if(!f) return;
+  f.addEventListener('submit',function(){
+    try{
+      var b=new URLSearchParams();
+      b.set('name',document.getElementById('rname').value);
+      b.set('phone',document.getElementById('rphone').value);
+      b.set('city',document.getElementById('rcity').value);
+      b.set('service',document.getElementById('rservice').value);
+      b.set('message',document.getElementById('rmsg').value);
+      b.set('join',document.getElementById('rjoin').checked?'1':'0');
+      fetch(W,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b.toString(),keepalive:true});
+    }catch(e){}
+  });
+})();
+</script>
 </body>
 </html>
