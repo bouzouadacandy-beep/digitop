@@ -30,6 +30,11 @@
   .brand{display:flex;align-items:center;gap:12px;font-weight:800;font-size:22px;letter-spacing:.5px}
   .mark{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--violet));color:#0a0b10;font-weight:800}
   .lang{font-family:"Inter",sans-serif;font-size:13px;color:var(--muted);border:1px solid var(--line);padding:7px 14px;border-radius:999px}
+  .topacts{display:flex;align-items:center;gap:10px}
+  .qlink{display:inline-flex;align-items:center;gap:7px;font-size:13px;font-weight:700;color:var(--ink);text-decoration:none;border:1px solid var(--line);background:rgba(255,255,255,.02);padding:7px 13px;border-radius:999px;transition:.18s}
+  .qlink:hover{border-color:rgba(232,176,75,.55);color:var(--gold)}
+  .qlink svg{color:var(--gold);flex:0 0 auto}
+  @media(max-width:430px){.qlink span{display:none}.qlink{padding:8px 10px}}
   .hero{padding:56px 0 30px}
   .eyebrow{color:var(--gold);font-weight:600;font-size:14px;letter-spacing:2px}
   h1{font-size:clamp(32px,6vw,60px);line-height:1.15;margin:14px 0 8px;font-weight:800}
@@ -89,7 +94,13 @@
 <div class="wrap">
   <header>
     <div class="brand"><div class="mark">D</div> Digitop</div>
-    <div class="lang">AR · EN</div>
+    <div class="topacts">
+      <a class="qlink" href="/quran/" aria-label="القرآن الكريم" title="القرآن الكريم">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6.5C10 5 7.5 4.4 5 4.4v14.2c2.5 0 5 .6 7 2.1 2-1.5 4.5-2.1 7-2.1V4.4c-2.5 0-5 .6-7 2.1z"/><path d="M12 6.5v14.2"/></svg>
+        <span>القرآن</span>
+      </a>
+      <div class="lang">AR · EN</div>
+    </div>
   </header>
 
   <div class="hero">
@@ -201,7 +212,7 @@
 
   <footer>
     <div>© <span id="y">2026</span> Digitop — Maroc</div>
-    <div><a href="https://wa.me/212661588652" target="_blank" rel="noopener" style="direction:ltr;unicode-bidi:isolate;display:inline-block">+212 661 588 652</a></div>
+    <div><a href="/quran/">القرآن الكريم</a> &nbsp;·&nbsp; <a href="https://wa.me/212661588652" target="_blank" rel="noopener" style="direction:ltr;unicode-bidi:isolate;display:inline-block">+212 661 588 652</a></div>
   </footer>
 </div>
 <script>document.getElementById('y').textContent=new Date().getFullYear();
